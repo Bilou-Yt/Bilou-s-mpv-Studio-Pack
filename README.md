@@ -4,6 +4,9 @@ A fast, creator-focused Lua script suite for **mpv** on Windows. Built to review
 
 *Created by **Bilou***
 
+<img width="1919" height="1199" alt="Capture d’écran 2026-12-23 144147" src="https://github.com/user-attachments/assets/1f8ae1c4-9622-44a4-9a04-311bef3a9abd" />
+
+
 ---
 
 ## ✨ Features
@@ -18,12 +21,25 @@ A fast, creator-focused Lua script suite for **mpv** on Windows. Built to review
 
 ---
 
+## 📸 Preview
+
+| Top Creator Toolbar & ModernZ OSC | Multi-Track Audio Mixer (`A`) |
+| :---: | :---: |
+| <img width="1919" height="1199" alt="Capture d’écran 2026-12-23 143805" src="https://github.com/user-attachments/assets/80d21a6b-938f-40ff-b21e-46b1a85340a4" /> | <img width="1919" height="1199" alt="Capture d’écran 2026-12-23 143847" src="https://github.com/user-attachments/assets/476fbcdc-f9db-49f2-b39c-8c150ea5efa6" /> |
+
+| Quick File Rename (`F2`) | Safe Move & Recycle Bin Delete (`Ctrl+Del`) |
+| :---: | :---: |
+| <img width="1919" height="1199" alt="Capture d’écran 2026-12-23 143929" src="https://github.com/user-attachments/assets/0220300d-4589-494c-9415-63f0b7b21537" /> | <img width="1919" height="1199" alt="Capture d’écran 2026-12-23 144028" src="https://github.com/user-attachments/assets/783af39f-9e2b-4980-b029-6e646b878764" /> |
+
+
+---
+
 ## 🚀 How to Install
 
 ### Option A: One-Click Automatic Install (Recommended)
 1. Download **`Bilou's-mpv-Studio-Pack-v1.0.0.zip`** from the **[Releases](../../releases/latest)** page.
 2. **Extract** the `.zip` folder anywhere on your PC.
-3. Double-click **`INSTALL.bat`** and follow the on-screen prompts (automatically installs `mpv` via `winget` if missing, sets up configs/fonts, and downloads ModernZ, thumbfast, autoload, and FFmpeg).
+3. Double-click **`INSTALL.bat`** and follow the on-screen prompts (automatically installs `mpv` if missing, sets up configs/fonts, and downloads ModernZ, thumbfast, autoload, and FFmpeg).
 
 ### Option B: Manual Install
 1. Download **`Bilou's-mpv-Studio-Pack-v1.0.0.zip`** from the **[Releases](../../releases/latest)** page and **extract** it.
@@ -57,3 +73,10 @@ This pack integrates with and auto-downloads the following open-source projects:
 * [ModernZ](https://github.com/Samillion/ModernZ/tree/main) — Modern OSC interface for mpv
 * [thumbfast](https://github.com/po5/thumbfast) — High-performance seekbar thumbnail previews
 * [FFmpeg](https://ffmpeg.org) ([gyan.dev](https://www.gyan.dev/ffmpeg/builds/)) — Lossless stream-copy video trimming
+
+---
+
+## 🤖 Development Note
+
+Designed, tested, and made by **Bilou**
+Lua and PowerShell scripting made with AI assistance.
