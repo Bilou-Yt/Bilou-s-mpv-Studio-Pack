@@ -29,7 +29,7 @@ A fast, creator-focused Lua script suite for **mpv** on Windows. Built to review
 1. Download **`Bilou's-mpv-Studio-Pack-v1.0.0.zip`** from the **[Releases](../../releases/latest)** page and **extract** it.
 2. Copy **`scripts/`**, **`script-opts/`**, and **`mpv.conf`** into your mpv config folder (`%APPDATA%\mpv\` or your `portable_config\` folder next to `mpv.exe`).
 3. Make sure the required dependencies are installed in your mpv setup:
-   * **ModernZ** (`modernz.lua` + `fluent-system-icons.ttf`), **thumbfast** (`thumbfast.lua`), and **autoload** (`autoload.lua`) in `scripts/` (and `fonts/`).
+   * **ModernZ** (`modernz.lua` + `modernz-icons.ttf`), **thumbfast** (`thumbfast.lua`), and **autoload** (`autoload.lua`) in `scripts/` (and `fonts/`).
    * **`ffmpeg.exe`** placed right next to **`mpv.exe`** (required for lossless clip trimming).
 
 ---
