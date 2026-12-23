@@ -54,7 +54,7 @@ A fast, creator-focused Lua script suite for **mpv** on Windows. Built to review
 ## 📦 Third-Party Dependencies & Credits
 
 This pack integrates with and auto-downloads the following open-source projects:
-* **ModernZ** (`Samillion/ModernZ`) — Modern OSC interface for mpv
-* **thumbfast** (`po5/thumbfast`) — High-performance seekbar thumbnail previews
-* **autoload.lua** (`mpv-player/mpv`) — Automatic folder playlist loading
-* **FFmpeg** (`BtbN/FFmpeg-Builds`) — Lossless stream-copy video trimming
+* [ModernZ](https://github.com) — Modern OSC interface for mpv
+* [thumbfast](https://github.com) — High-performance seekbar thumbnail previews
+* [autoload.lua](https://github.com) — Automatic folder playlist loading
+* [FFmpeg](https://ffmpeg.org) ([BtbN Builds](https://github.com)) — Lossless stream-copy video trimming
