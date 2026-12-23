@@ -1,4 +1,5 @@
 $ErrorActionPreference = "Stop"
+$ProgressPreference = "SilentlyContinue" # Accelere Invoke-WebRequest de 5x a 10x
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 Write-Host "====================================================" -ForegroundColor Cyan
@@ -35,10 +36,22 @@ if (-not $MpvExe) {
     $choice = Read-Host "Would you like to automatically install mpv now using Windows (winget)? [Y/N]"
     if ($choice -match "^[Yy]") {
         $DefaultInstallDir = "C:\mpv"
-        $CustomDir = Read-Host "Where should mpv be installed? (Press Enter for default: $DefaultInstallDir)"
-        if ([string]::IsNullOrWhiteSpace($CustomDir)) {
-            $CustomDir = $DefaultInstallDir
+        New-Item -ItemType Directory -Force -Path $DefaultInstallDir | Out-Null
+
+        Write-Host "Choose where to install mpv in the popup window (click OK for default: C:\mpv)..." -ForegroundColor Cyan
+        Add-Type -AssemblyName System.Windows.Forms
+        $folderDlg = New-Object System.Windows.Forms.FolderBrowserDialog
+        $folderDlg.Description = "Select where to install mpv (Click OK for default: C:\mpv)"
+        $folderDlg.UseDescriptionForTitle = $true
+        $folderDlg.SelectedPath = $DefaultInstallDir
+
+        if ($folderDlg.ShowDialog() -eq "OK") {
+            $CustomDir = $folderDlg.SelectedPath
+        } else {
+            Write-Host "Installation cancelled." -ForegroundColor Red
+            exit 1
         }
+
         Write-Host "Installing mpv to $CustomDir via winget (please wait)..." -ForegroundColor Cyan
         winget install --id shinchiro.mpv -e --source winget --location "$CustomDir" --accept-package-agreements --accept-source-agreements
         if (Test-Path (Join-Path $CustomDir "mpv.exe")) {
@@ -50,7 +63,7 @@ if (-not $MpvExe) {
 }
 
 if (-not $MpvExe) {
-    Write-Host "[!] Please select your mpv.exe file manually..." -ForegroundColor Yellow
+    Write-Host "[!] Please select your existing mpv.exe file..." -ForegroundColor Yellow
     Add-Type -AssemblyName System.Windows.Forms
     $dlg = New-Object System.Windows.Forms.OpenFileDialog
     $dlg.Title = "Select your mpv.exe file"
@@ -99,25 +112,32 @@ if (-not (Test-Path $DestMpvConf)) {
 }
 
 Write-Host "[2/4] Downloading ModernZ, thumbfast & autoload from GitHub..." -ForegroundColor Cyan
-try {
-    $RawBase = "https://raw." + "githubusercontent.com"
-    Invoke-WebRequest -Uri "$RawBase/Samillion/ModernZ/main/modernz.lua" -OutFile (Join-Path $ScriptsDir "modernz.lua") -UseBasicParsing
-    Invoke-WebRequest -Uri "$RawBase/Samillion/ModernZ/main/fluent-system-icons.ttf" -OutFile (Join-Path $FontsDir "fluent-system-icons.ttf") -UseBasicParsing
-    Invoke-WebRequest -Uri "$RawBase/po5/thumbfast/master/thumbfast.lua" -OutFile (Join-Path $ScriptsDir "thumbfast.lua") -UseBasicParsing
-    Invoke-WebRequest -Uri "$RawBase/mpv-player/mpv/master/TOOLS/lua/autoload.lua" -OutFile (Join-Path $ScriptsDir "autoload.lua") -UseBasicParsing
-    Write-Host "[OK] Dependencies downloaded!" -ForegroundColor Green
-} catch {
-    Write-Host "[!] Warning: Failed to download one of the Lua dependencies. Check your internet connection." -ForegroundColor Yellow
+$RawBase = "https://raw." + "githubusercontent.com"
+
+$Downloads = @(
+    @{ Name = "modernz.lua";       Url = "$RawBase/Samillion/ModernZ/main/modernz.lua";           Dest = (Join-Path $ScriptsDir "modernz.lua") },
+    @{ Name = "modernz-icons.ttf"; Url = "$RawBase/Samillion/ModernZ/main/modernz-icons.ttf";     Dest = (Join-Path $FontsDir "modernz-icons.ttf") },
+    @{ Name = "thumbfast.lua";     Url = "$RawBase/po5/thumbfast/master/thumbfast.lua";           Dest = (Join-Path $ScriptsDir "thumbfast.lua") },
+    @{ Name = "autoload.lua";      Url = "$RawBase/mpv-player/mpv/master/TOOLS/lua/autoload.lua"; Dest = (Join-Path $ScriptsDir "autoload.lua") }
+)
+
+foreach ($item in $Downloads) {
+    try {
+        Invoke-WebRequest -Uri $item.Url -OutFile $item.Dest -UseBasicParsing
+        Write-Host "  [OK] $($item.Name)" -ForegroundColor Green
+    } catch {
+        Write-Host "  [!] Failed to download $($item.Name): $($_.Exception.Message)" -ForegroundColor Yellow
+    }
 }
 
 $DestFfmpeg = Join-Path $MpvExeDir "ffmpeg.exe"
 if (-not (Test-Path $DestFfmpeg)) {
-    Write-Host "[3/4] Downloading FFmpeg for lossless clip trimming (this takes ~15 seconds)..." -ForegroundColor Cyan
+    Write-Host "[3/4] Downloading FFmpeg Essentials (~35 MB, fast mode)..." -ForegroundColor Cyan
     $TempZip = Join-Path $env:TEMP "ffmpeg-bilou-temp.zip"
     $TempExtract = Join-Path $env:TEMP "ffmpeg-bilou-extract"
     try {
-        $GhBase = "https://" + "github.com"
-        Invoke-WebRequest -Uri "$GhBase/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip" -OutFile $TempZip -UseBasicParsing
+        $GyanUrl = "https://www." + "gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip"
+        Invoke-WebRequest -Uri $GyanUrl -OutFile $TempZip -UseBasicParsing
         if (Test-Path $TempExtract) { Remove-Item $TempExtract -Recurse -Force }
         Expand-Archive -Path $TempZip -DestinationPath $TempExtract -Force
         $FfmpegBin = Get-ChildItem -Path $TempExtract -Filter "ffmpeg.exe" -Recurse | Select-Object -First 1
